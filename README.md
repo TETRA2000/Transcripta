@@ -47,6 +47,10 @@ The app runs in the App Sandbox with these entitlements:
 - `com.apple.security.device.audio-input`
 - `com.apple.security.files.user-selected.read-write` (to open audio files and save exports)
 
+## Beta testing
+
+The app is distributed to testers through TestFlight. [docs/testflight.md](docs/testflight.md) lists what external testing needs: the settings the project already has, the steps in App Store Connect, and text for TestFlight App Review.
+
 ## Tests
 
 Unit tests use Swift Testing and live in the `TranscriptaTests` target. Run them with ⌘U, or from the command line:
