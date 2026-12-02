@@ -7,7 +7,7 @@ Internal testers get a build as soon as it finishes processing. External testers
 - **Export compliance:** `ITSAppUsesNonExemptEncryption = NO` (the app uses no encryption of its own), so App Store Connect doesn't ask about encryption for each build.
 - **Permission prompts:** `NSMicrophoneUsageDescription` (all platforms) and `NSAudioCaptureUsageDescription` (macOS, in `Info.plist`).
 - **macOS App Sandbox:** audio input and user-selected files only, with no network access.
-- **Privacy manifest:** `Transcripta/PrivacyInfo.xcprivacy` says the app doesn't track and collects no data. The app's own code uses none of the APIs that need a reason (UserDefaults, file timestamps, boot time, disk space), so the API list is empty. If you add any of them later, declare them there, or uploads get an ITMS-91053 warning.
+- **Privacy manifest:** `Transcripta/PrivacyInfo.xcprivacy` says the app doesn't track and collects no data. The app's own code uses none of the APIs that need a reason (UserDefaults, file timestamps, boot time, disk space), so the manifest leaves out `NSPrivacyAccessedAPITypes`; it also leaves out `NSPrivacyTrackingDomains`, since tracking is off. App Store Connect rejects either key as an empty array or with tracking off (ITMS-91056, see Apple's TN3181). If you use one of those APIs later, add `NSPrivacyAccessedAPITypes` with its reason, or uploads get an ITMS-91053 warning.
 - **App category:** Productivity.
 
 ## Before the first external build
